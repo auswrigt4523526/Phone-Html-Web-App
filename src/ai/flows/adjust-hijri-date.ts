@@ -15,7 +15,7 @@ import {z} from 'genkit';
 const AdjustHijriDateInputSchema = z.object({
   currentHijriDate: z
     .string()
-    .describe('The current Hijri date (DD-MMM-YYYY).'),
+    .describe('The current Hijri date (e.g., "14 Ramadan 1445").'),
   manualHijriAdjustment: z
     .number()
     .describe('Manual adjustment to the Hijri date (in days).'),
@@ -26,7 +26,7 @@ export type AdjustHijriDateInput = z.infer<typeof AdjustHijriDateInputSchema>;
 const AdjustHijriDateOutputSchema = z.object({
   adjustedHijriDate: z
     .string()
-    .describe('The adjusted Hijri date in DD-MMM-YYYY format.'),
+    .describe('The adjusted Hijri date in "DD MMMM YYYY" format without "AH". For example, "15 Ramadan 1445".'),
 });
 
 export type AdjustHijriDateOutput = z.infer<typeof AdjustHijriDateOutputSchema>;
@@ -46,7 +46,7 @@ const adjustHijriDatePrompt = ai.definePrompt({
   Current Hijri Date: {{{currentHijriDate}}}
   Manual Hijri Adjustment (in days): {{{manualHijriAdjustment}}}
 
-  Adjust the current Hijri date by the specified number of days and return the result in DD-MMM-YYYY format.
+  Adjust the current Hijri date by the specified number of days and return the result in "DD MMMM YYYY" format without "AH". For example, "15 Ramadan 1445".
   `,
 });
 

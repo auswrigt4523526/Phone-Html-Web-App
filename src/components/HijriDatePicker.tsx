@@ -7,11 +7,13 @@ import { Pencil } from 'lucide-react';
 import { DateAdjustmentDialog } from './DateAdjustmentDialog';
 
 const getClientSideInitialHijriDate = () => {
-  return new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura', {
+  const dateString = new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura', {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
   }).format(new Date());
+  // Remove "AH" from the end of the string
+  return dateString.replace(/\sAH$/, '');
 }
 
 export default function HijriDatePicker() {
