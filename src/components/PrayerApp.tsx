@@ -5,7 +5,6 @@ import { initialPrayers, Prayer, PrayerName, prayerNames } from '@/lib/prayer-da
 import PrayerTimeRow from '@/components/PrayerTimeRow';
 import HijriDatePicker from '@/components/HijriDatePicker';
 import { Table, TableBody, TableHeader, TableRow, TableHead, TableCaption } from '@/components/ui/table';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 // Helper to parse time string HH:MM into minutes from midnight
 const parseTime = (timeStr: string) => {
@@ -31,23 +30,25 @@ export default function PrayerApp() {
 
       let currentlyActive: PrayerName | null = null;
 
-      for (const prayerName of prayerNames) {
-        const prayer = prayers[prayerName as PrayerName];
-        const startTime = parseTime(prayer.startTime);
-        let endTime = parseTime(prayer.endTime);
+      const prayerOrder: PrayerName[] = ['Isha', 'Fajr', 'Dhuhr', 'Asr', 'Maghrib'];
 
-        // Handle overnight prayers like Isha
-        if (endTime < startTime) {
-          if (currentTimeInMinutes >= startTime || currentTimeInMinutes < endTime) {
-            currentlyActive = prayer.name;
-            break;
+      for (const prayerName of prayerOrder) {
+          const prayer = prayers[prayerName];
+          const startTime = parseTime(prayer.startTime);
+          let endTime = parseTime(prayer.endTime);
+
+          // Handle overnight prayers like Isha and Fajr
+          if (endTime < startTime) {
+              if (currentTimeInMinutes >= startTime || currentTimeInMinutes < endTime) {
+                  currentlyActive = prayer.name;
+                  break;
+              }
+          } else {
+              if (currentTimeInMinutes >= startTime && currentTimeInMinutes < endTime) {
+                  currentlyActive = prayer.name;
+                  break;
+              }
           }
-        } else {
-          if (currentTimeInMinutes >= startTime && currentTimeInMinutes < endTime) {
-            currentlyActive = prayer.name;
-            break;
-          }
-        }
       }
       setActivePrayer(currentlyActive);
     };
@@ -58,39 +59,27 @@ export default function PrayerApp() {
     return () => clearInterval(timer);
   }, [prayers, isClient]);
 
-  const handleTimeUpdate = (prayerName: PrayerName, newTimes: { startTime: string; endTime:string }) => {
-    setPrayers(prevPrayers => ({
-      ...prevPrayers,
-      [prayerName]: {
-        ...prevPrayers[prayerName],
-        startTime: newTimes.startTime,
-        endTime: newTimes.endTime,
-      }
-    }));
-  };
-
   if (!isClient) {
     return null; // or a loading skeleton
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <Card className="w-full border-2 border-primary/20 shadow-lg shadow-primary/10">
-        <CardHeader className="text-center">
-          <CardTitle className="text-4xl font-bold tracking-wider">
-            Prayer Times Hyderabad
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="px-2 sm:px-6">
+    <div className="w-full max-w-md mx-auto bg-blue-900/50 backdrop-blur-sm rounded-xl p-4">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold tracking-wider text-white">
+            Namaz Timings Hyderabad, India
+          </h1>
+        </div>
+        <div>
           <HijriDatePicker />
           <div className="overflow-x-auto">
-            <Table className="mt-4 text-xl font-bold text-center">
+            <Table className="text-xl font-bold text-center text-white">
               <TableHeader>
-                <TableRow className="text-lg">
-                  <TableHead className="text-center">Name</TableHead>
-                  <TableHead className="text-center">Start Time</TableHead>
-                  <TableHead className="text-center">End Time</TableHead>
-                  <TableHead className="text-center">نماز</TableHead>
+                <TableRow className="text-lg border-white/50">
+                  <TableHead className="text-center text-white">Name</TableHead>
+                  <TableHead className="text-center text-white">Start</TableHead>
+                  <TableHead className="text-center text-white">End</TableHead>
+                  <TableHead className="text-center text-white">نماز</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -98,18 +87,19 @@ export default function PrayerApp() {
                   <PrayerTimeRow
                     key={name}
                     prayer={prayers[name]}
-                    onTimeUpdate={handleTimeUpdate}
                     isActive={activePrayer === name}
                   />
                 ))}
               </TableBody>
-              <TableCaption className="text-lg font-bold text-foreground/80 mt-6">
-                May Allah Accept Our Prayers. Allahu Akbar!
-              </TableCaption>
             </Table>
           </div>
-        </CardContent>
-      </Card>
+           <p className="text-2xl font-bold text-white/90 mt-8 text-center">
+                May Allah Accept Our Prayers
+            </p>
+            <p className="text-2xl font-bold text-white/90 text-center">
+                Allahu Akbar!
+            </p>
+        </div>
     </div>
   );
 }
