@@ -29,10 +29,7 @@ export default function HijriDatePicker() {
   }, []);
 
   const handleDateAdjusted = (newHijriDate: string) => {
-    // This function will be called from the dialog on successful adjustment
     setHijriDate(newHijriDate);
-    // You might want to also update the Gregorian date if the AI provides it,
-    // but for now, we'll just update the Hijri date.
   };
 
   return (
@@ -48,6 +45,7 @@ export default function HijriDatePicker() {
         isOpen={isDialogOpen}
         onClose={() => setIsDialogOpen(false)}
         onDateAdjusted={handleDateAdjusted}
+        currentHijriDate={hijriDate}
       />
     </>
   );

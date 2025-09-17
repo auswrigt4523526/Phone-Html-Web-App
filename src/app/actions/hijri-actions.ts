@@ -13,7 +13,6 @@ type ActionResult = {
 
 export async function adjustHijriDateAction(input: AdjustHijriDateInput): Promise<ActionResult> {
     try {
-        // The AI flow is the source of truth for date adjustments as per the requirements.
         const result = await adjustHijriDate(input);
         return { success: true, data: result };
     } catch (e) {

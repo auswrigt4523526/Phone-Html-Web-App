@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview Adjusts the Hijri date based on user input or a new Georgian date.
+ * @fileOverview Adjusts the Hijri date based on user input.
  *
  * - adjustHijriDate - A function that adjusts the Hijri date.
  * - AdjustHijriDateInput - The input type for the adjustHijriDate function.
@@ -13,13 +13,11 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AdjustHijriDateInputSchema = z.object({
-  newGeorgianDate: z
+  currentHijriDate: z
     .string()
-    .optional()
-    .describe('The new Georgian date to adjust the Hijri date to (DD-MMM-YYYY).'),
+    .describe('The current Hijri date (DD-MMM-YYYY).'),
   manualHijriAdjustment: z
     .number()
-    .optional()
     .describe('Manual adjustment to the Hijri date (in days).'),
 });
 
@@ -41,22 +39,14 @@ const adjustHijriDatePrompt = ai.definePrompt({
   name: 'adjustHijriDatePrompt',
   input: {schema: AdjustHijriDateInputSchema},
   output: {schema: AdjustHijriDateOutputSchema},
-  prompt: `You are a date conversion expert specializing in converting Georgian dates to Hijri dates and adjusting Hijri dates based on user input.
+  prompt: `You are a date adjustment expert specializing in Hijri dates.
 
   Given the following information, determine the adjusted Hijri date:
 
-  {% if newGeorgianDate %}
-  New Georgian Date: {{{newGeorgianDate}}}
-  {% endif %}
-
-  {% if manualHijriAdjustment %}
+  Current Hijri Date: {{{currentHijriDate}}}
   Manual Hijri Adjustment (in days): {{{manualHijriAdjustment}}}
-  {% endif %}
 
-  Return the adjusted Hijri date in DD-MMM-YYYY format.
-  If newGeorgianDate is provided, calculate the corresponding Hijri date. If manualHijriAdjustment is provided, adjust the current Hijri date by the specified number of days.
-  If both are provided, prioritize the newGeorgianDate and calculate the Hijri date based on that.
-  If neither are provided, return an error message indicating that at least one input is required.
+  Adjust the current Hijri date by the specified number of days and return the result in DD-MMM-YYYY format.
   `,
 });
 
@@ -67,11 +57,6 @@ const adjustHijriDateFlow = ai.defineFlow(
     outputSchema: AdjustHijriDateOutputSchema,
   },
   async input => {
-    if (!input.newGeorgianDate && input.manualHijriAdjustment === undefined) {
-      throw new Error(
-        'At least one of newGeorgianDate or manualHijriAdjustment must be provided.'
-      );
-    }
     const {output} = await adjustHijriDatePrompt(input);
     return output!;
   }
