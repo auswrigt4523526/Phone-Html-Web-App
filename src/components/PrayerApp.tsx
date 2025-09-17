@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { initialPrayers, Prayer, PrayerName, prayerNames } from '@/lib/prayer-data';
 import PrayerTimeRow from '@/components/PrayerTimeRow';
 import HijriDatePicker from '@/components/HijriDatePicker';
-import { Table, TableBody, TableHeader, TableRow, TableHead, TableCaption } from '@/components/ui/table';
+import { Table, TableBody, TableHeader, TableRow, TableHead } from '@/components/ui/table';
 
 // Helper to parse time string HH:MM into minutes from midnight
 const parseTime = (timeStr: string) => {
@@ -16,10 +16,26 @@ export default function PrayerApp() {
   const [prayers, setPrayers] = useState<Record<PrayerName, Prayer>>(initialPrayers);
   const [activePrayer, setActivePrayer] = useState<PrayerName | null>(null);
   const [isClient, setIsClient] = useState(false);
+  const [editingPrayer, setEditingPrayer] = useState<PrayerName | null>(null);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const handleTimeChange = (prayerName: PrayerName, field: 'startTime' | 'endTime', value: string) => {
+    setPrayers(prevPrayers => ({
+      ...prevPrayers,
+      [prayerName]: {
+        ...prevPrayers[prayerName],
+        [field]: value,
+      }
+    }));
+  };
+
+  const toggleEditPrayer = (prayerName: PrayerName) => {
+    setEditingPrayer(current => (current === prayerName ? null : prayerName));
+  };
+
 
   useEffect(() => {
     if (!isClient) return;
@@ -64,7 +80,7 @@ export default function PrayerApp() {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto bg-blue-900/50 backdrop-blur-sm rounded-xl p-4">
+    <div className="w-full max-w-2xl mx-auto bg-blue-900/50 backdrop-blur-sm rounded-xl p-4">
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-wider text-white">
             Namaz Timings Hyderabad, India
@@ -80,6 +96,7 @@ export default function PrayerApp() {
                   <TableHead className="text-center text-white">Start</TableHead>
                   <TableHead className="text-center text-white">End</TableHead>
                   <TableHead className="text-center text-white">نماز</TableHead>
+                  <TableHead className="text-center text-white">Edit</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -88,6 +105,9 @@ export default function PrayerApp() {
                     key={name}
                     prayer={prayers[name]}
                     isActive={activePrayer === name}
+                    isEditing={editingPrayer === name}
+                    onEditToggle={() => toggleEditPrayer(name)}
+                    onTimeChange={(field, value) => handleTimeChange(name, field, value)}
                   />
                 ))}
               </TableBody>
