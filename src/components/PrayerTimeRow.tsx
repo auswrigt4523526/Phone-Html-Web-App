@@ -18,26 +18,26 @@ interface PrayerTimeRowProps {
 export default function PrayerTimeRow({ prayer, isActive, isEditing, onEditToggle, onTimeChange }: PrayerTimeRowProps) {
   return (
     <TableRow className={cn(
-        'transition-colors duration-500 border-white/50 text-2xl',
+        'transition-colors duration-500 border-b border-white/50 text-2xl',
         isActive && 'bg-white/20 text-white'
       )}
     >
-      <TableCell className="font-semibold">{prayer.name}</TableCell>
-      <TableCell>
+      <TableCell className="font-semibold border-r border-white/50">{prayer.name}</TableCell>
+      <TableCell className="border-r border-white/50">
         {isEditing ? (
           <Input type="time" value={prayer.startTime} onChange={(e) => onTimeChange('startTime', e.target.value)} className="bg-transparent text-white" />
         ) : (
           prayer.startTime
         )}
       </TableCell>
-      <TableCell>
+      <TableCell className="border-r border-white/50">
         {isEditing ? (
           <Input type="time" value={prayer.endTime} onChange={(e) => onTimeChange('endTime', e.target.value)} className="bg-transparent text-white" />
         ) : (
           prayer.endTime
         )}
       </TableCell>
-      <TableCell className="text-3xl">{prayer.arabicName}</TableCell>
+      <TableCell className="text-3xl border-r border-white/50">{prayer.arabicName}</TableCell>
       <TableCell>
         <Button variant="ghost" size="icon" onClick={onEditToggle} className="text-white hover:text-white/80">
           {isEditing ? <Save size={20} /> : <Pencil size={20} />}

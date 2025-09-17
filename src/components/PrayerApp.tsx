@@ -80,7 +80,7 @@ export default function PrayerApp() {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-blue-900/50 backdrop-blur-sm rounded-xl p-4">
+    <div className="w-full max-w-2xl mx-auto rounded-xl p-4">
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-wider text-white">
             Namaz Timings Hyderabad, India
@@ -89,13 +89,13 @@ export default function PrayerApp() {
         <div>
           <HijriDatePicker />
           <div className="overflow-x-auto">
-            <Table className="text-xl font-bold text-center text-white">
+            <Table className="text-xl font-bold text-center text-white border-white/50 border-collapse">
               <TableHeader>
-                <TableRow className="text-lg border-white/50">
-                  <TableHead className="text-center text-white">Name</TableHead>
-                  <TableHead className="text-center text-white">Start</TableHead>
-                  <TableHead className="text-center text-white">End</TableHead>
-                  <TableHead className="text-center text-white">نماز</TableHead>
+                <TableRow className="text-lg border-b-white/50">
+                  <TableHead className="text-center text-white border-r border-white/50">Name</TableHead>
+                  <TableHead className="text-center text-white border-r border-white/50">Start</TableHead>
+                  <TableHead className="text-center text-white border-r border-white/50">End</TableHead>
+                  <TableHead className="text-center text-white border-r border-white/50">نماز</TableHead>
                   <TableHead className="text-center text-white">Edit</TableHead>
                 </TableRow>
               </TableHeader>
