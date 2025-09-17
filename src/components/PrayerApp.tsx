@@ -89,9 +89,9 @@ export default function PrayerApp() {
         <div>
           <HijriDatePicker />
           <div className="overflow-x-auto">
-            <Table className="text-xl font-bold text-center text-white border-white/50 border-collapse">
+            <Table className="text-xl font-bold text-center text-white border-collapse">
               <TableHeader>
-                <TableRow className="text-lg border-b-white/50">
+                <TableRow className="text-lg border-y border-white/50">
                   <TableHead className="text-center text-white border-r border-white/50">Name</TableHead>
                   <TableHead className="text-center text-white border-r border-white/50">Start</TableHead>
                   <TableHead className="text-center text-white border-r border-white/50">End</TableHead>
@@ -100,12 +100,13 @@ export default function PrayerApp() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {prayerNames.map(name => (
+                {prayerNames.map((name, index) => (
                   <PrayerTimeRow
                     key={name}
                     prayer={prayers[name]}
                     isActive={activePrayer === name}
                     isEditing={editingPrayer === name}
+                    isLastRow={index === prayerNames.length - 1}
                     onEditToggle={() => toggleEditPrayer(name)}
                     onTimeChange={(field, value) => handleTimeChange(name, field, value)}
                   />

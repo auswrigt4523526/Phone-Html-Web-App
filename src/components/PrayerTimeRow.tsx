@@ -11,15 +11,18 @@ interface PrayerTimeRowProps {
   prayer: Prayer;
   isActive: boolean;
   isEditing: boolean;
+  isLastRow: boolean;
   onEditToggle: () => void;
   onTimeChange: (field: 'startTime' | 'endTime', value: string) => void;
 }
 
-export default function PrayerTimeRow({ prayer, isActive, isEditing, onEditToggle, onTimeChange }: PrayerTimeRowProps) {
+export default function PrayerTimeRow({ prayer, isActive, isEditing, isLastRow, onEditToggle, onTimeChange }: PrayerTimeRowProps) {
   return (
     <TableRow className={cn(
         'transition-colors duration-500 border-b border-white/50 text-2xl',
-        isActive && 'bg-white/20 text-white'
+        isActive && 'bg-white/20 text-white',
+        !isLastRow && 'border-b',
+        isLastRow && 'border-b border-white/50'
       )}
     >
       <TableCell className="font-semibold border-r border-white/50">{prayer.name}</TableCell>
